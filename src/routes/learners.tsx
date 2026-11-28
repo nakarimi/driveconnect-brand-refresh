@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Callout, Card, PageHero, Section, Stat, Steps, fatalStatNote, meta } from "@/components/site";
-
-void Callout; void Card; void Stat; void Steps; void fatalStatNote;
+import { Card, PageHero, Section, Stat, meta } from "@/components/site";
+import learnerImage from "@/assets/learner-driver.jpg";
 
 export const Route = createFileRoute("/learners")({
   head: () => meta("Learners", "Find driving instructors and accompanying drivers near you in Ireland."),
@@ -11,7 +10,13 @@ export const Route = createFileRoute("/learners")({
 function LearnersPage() {
   return (
     <>
-      <PageHero eyebrow="For learners" title="Learn. Practise. Drive with confidence." body="Find driving instructors and trusted accompanying drivers near you. Book lessons, arrange practice, and keep track of your progress — all in one place.">
+      <PageHero
+        eyebrow="For learners"
+        title="Learn. Practise. Drive with confidence."
+        body="Find driving instructors and trusted accompanying drivers near you. Book lessons, arrange practice, and keep track of your progress — all in one place."
+        image={learnerImage}
+        imageAlt="A confident learner driver behind the wheel of a red car"
+      >
         <a href="#get-the-app" className="btn-primary">Create a learner account</a>
       </PageHero>
       <Section warm><div className="grid gap-5 md:grid-cols-3">

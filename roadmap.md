@@ -1,7 +1,9 @@
 # Roadmap
 
 ## Done
-- Big App Store and Google Play buttons moved out of the top bar and into the main page content (hero and the "Ready to start?" section), plus the footer.
+- Learner, Instructor and Accompanying driver now have large photo-led homepage cards with benefits and clear actions.
+- App download buttons lead the homepage, with new driving photography on the homepage and all three role pages.
+- Big App Store and Google Play buttons moved out of the top bar and into the main page content, plus the footer.
 - Top bar lists every menu item directly: Learners, Instructors, Accompanying drivers, How it works, Safety. No menu button, no extra step.
 
 ## Open

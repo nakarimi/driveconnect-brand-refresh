@@ -170,13 +170,41 @@ export function Footer() {
   );
 }
 
-export function PageHero({ eyebrow, title, body, children }: { eyebrow?: string; title: string; body?: ReactNode; children?: ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  body,
+  children,
+  image,
+  imageAlt = "",
+}: {
+  eyebrow?: string;
+  title: string;
+  body?: ReactNode;
+  children?: ReactNode;
+  image?: string;
+  imageAlt?: string;
+}) {
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-12 pt-16 md:pt-24">
-      {eyebrow && <p className="tagline mb-4 text-xs">{eyebrow}</p>}
-      <h1 className="max-w-3xl text-4xl md:text-6xl">{title}</h1>
-      {body && <p className="mt-6 max-w-2xl text-lg leading-relaxed">{body}</p>}
-      {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+    <section className={`mx-auto max-w-6xl px-6 pb-12 pt-16 md:pt-24 ${image ? "grid items-center gap-10 md:grid-cols-2" : ""}`}>
+      <div>
+        {eyebrow && <p className="tagline mb-4 text-xs">{eyebrow}</p>}
+        <h1 className="max-w-3xl text-4xl md:text-6xl">{title}</h1>
+        {body && <p className="mt-6 max-w-2xl text-lg leading-relaxed">{body}</p>}
+        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      </div>
+      {image && (
+        <div className="overflow-hidden rounded-[28px] border bg-surface p-2 shadow-xl">
+          <img
+            src={image}
+            alt={imageAlt}
+            width={912}
+            height={1056}
+            loading="lazy"
+            className="h-[360px] w-full rounded-[22px] object-cover object-center md:h-[440px]"
+          />
+        </div>
+      )}
     </section>
   );
 }
@@ -198,8 +226,8 @@ export function Card({ title, children, tint }: { title: string; children: React
   );
 }
 
-export function Chip({ children }: { children: ReactNode }) {
-  return <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">{children}</span>;
+export function Chip({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <span className={`inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground ${className}`}>{children}</span>;
 }
 
 export function Stat({ figure, children, source }: { figure: string; children: ReactNode; source: string }) {

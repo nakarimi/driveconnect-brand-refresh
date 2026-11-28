@@ -132,6 +132,20 @@
   border-radius: 16px;
 }
 
+@utility role-card {
+  overflow: hidden;
+  border: 1px solid var(--border-brand);
+  border-radius: 26px;
+  background: var(--card-surface);
+  box-shadow: 0 12px 34px rgba(57, 37, 42, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-soft);
+    box-shadow: 0 24px 54px rgba(212, 30, 36, 0.14);
+  }
+}
+
 @utility wordmark {
   font-family: var(--font-wordmark);
   font-weight: 800;

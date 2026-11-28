@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, Check, MapPin } from "lucide-react";
 import { Callout, Card, Chip, Section, Stat, Steps, StoreBadges, fatalStatNote, meta } from "@/components/site";
+import heroImage from "@/assets/driveconnect-hero.jpg";
+import learnerImage from "@/assets/learner-driver.jpg";
+import instructorImage from "@/assets/driving-instructor.jpg";
+import accompanyingImage from "@/assets/accompanying-driver.jpg";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -11,49 +16,138 @@ export const Route = createFileRoute("/")({
 });
 
 const roles = [
-  { chip: "Learner", title: "Learn and practise", body: "Find instructors and accompanying drivers near you, and keep your progress in one place.", to: "/learners" },
-  { chip: "Instructor", title: "Get found by learners near you", body: "Show your availability, receive enquiries and build a professional profile.", to: "/instructors" },
-  { chip: "Accompanying driver", title: "Make a difference from the passenger seat", body: "Help a learner practise safely between their professional lessons.", to: "/accompanying-drivers" },
+  {
+    number: "01",
+    chip: "For learners",
+    title: "Your licence. Your pace.",
+    body: "Find the right people to help you learn, practise and grow in confidence — all in one place.",
+    points: ["Find local instructors", "Arrange supervised practice", "Keep your progress together"],
+    action: "Start learning",
+    to: "/learners",
+    image: learnerImage,
+    alt: "A learner driver smiling behind the wheel of a red car",
+  },
+  {
+    number: "02",
+    chip: "For instructors",
+    title: "Be seen by local learners.",
+    body: "Build a professional profile, show when you are available and receive enquiries from learners nearby.",
+    points: ["Showcase your services", "Manage your availability", "Receive direct enquiries"],
+    action: "Grow your business",
+    to: "/instructors",
+    image: instructorImage,
+    alt: "A friendly driving instructor standing beside a red car",
+  },
+  {
+    number: "03",
+    chip: "For accompanying drivers",
+    title: "Help someone get road-ready.",
+    body: "Support a learner between professional lessons and turn everyday journeys into valuable practice.",
+    points: ["Connect with learners nearby", "Arrange practice together", "Build confidence safely"],
+    action: "Support a learner",
+    to: "/accompanying-drivers",
+    image: accompanyingImage,
+    alt: "An accompanying driver supporting a learner during driving practice",
+  },
 ] as const;
 
 function Index() {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
-        <div>
-          <p className="tagline mb-5 text-xs">Ireland · Driving support</p>
-          <h1 className="text-5xl leading-[1.05] md:text-6xl">Learn. Practise. Drive with confidence.</h1>
-          <p className="mt-6 text-lg leading-relaxed">
-            Find driving instructors and accompanying drivers near you. Arrange lessons, get supervised practice, and keep progress in one place.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/learners" className="btn-primary">I'm learning to drive</Link>
-            <Link to="/instructors" className="btn-ghost">I teach or accompany</Link>
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-surface" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-10 md:grid-cols-[1.02fr_0.98fr] md:py-16 lg:gap-16">
+          <div>
+            <div className="mb-10">
+              <p className="tagline mb-3 text-[10px]">Get the DriveConnect app</p>
+              <StoreBadges large />
+            </div>
+            <p className="tagline mb-5 text-xs">Ireland · Driving support</p>
+            <h1 className="max-w-xl text-5xl leading-[1.03] md:text-6xl xl:text-7xl">Learn. Practise. Drive with confidence.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">
+              Find driving instructors and accompanying drivers near you. Arrange lessons, get supervised practice, and keep progress in one place.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/learners" className="btn-primary">
+                I'm learning to drive <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link to="/instructors" className="btn-ghost">I teach or accompany</Link>
+            </div>
+            <p className="mt-5 text-sm">Free to join. You must be 18 or older.</p>
           </div>
-          <p className="tagline mt-9 text-[10px]">Get the app</p>
-          <StoreBadges className="mt-3" large />
-          <p className="mt-5 text-sm">Free to join. You must be 18 or older.</p>
-        </div>
-        <div className="relative rounded-[28px] bg-warm p-8">
-          <div className="space-y-4">
-            {roles.map((r, i) => (
-              <div key={r.chip} className={`rounded-[20px] border bg-card p-5 ${i === 1 ? "md:ml-10" : ""} ${i === 2 ? "md:ml-4" : ""}`}>
-                <Chip>{r.chip}</Chip>
-                <p className="mt-3 font-bold text-foreground">{r.title}</p>
+
+          <div className="relative pb-5 md:pl-3">
+            <div className="absolute -right-5 -top-5 h-28 w-28 rounded-full bg-accent" />
+            <div className="relative overflow-hidden rounded-[32px] border bg-card p-2 shadow-2xl">
+              <div className="relative overflow-hidden rounded-[26px]">
+                <img
+                  src={heroImage}
+                  alt="A learner and driving instructor together in a red car"
+                  width={1440}
+                  height={1120}
+                  fetchPriority="high"
+                  className="h-[420px] w-full object-cover object-center md:h-[540px]"
+                />
+                <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border bg-card/95 p-4 shadow-lg backdrop-blur sm:inset-x-6 sm:bottom-6">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-primary">
+                    <MapPin className="h-5 w-5" aria-hidden />
+                  </span>
+                  <div>
+                    <p className="font-extrabold text-foreground">Your local driving community</p>
+                    <p className="mt-1 text-sm">Professional lessons. Supported practice.</p>
+                  </div>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       <Section warm>
-        <div className="grid gap-5 md:grid-cols-3">
-          {roles.map((r) => (
-            <Link key={r.to} to={r.to} className="rounded-[20px] border bg-card p-7 transition-colors hover:bg-surface">
-              <Chip>{r.chip}</Chip>
-              <h3 className="mt-4 text-xl">{r.title}</h3>
-              <p className="mt-3 leading-relaxed">{r.body}</p>
-              <span className="mt-5 inline-block font-bold text-primary">Learn more →</span>
+        <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="tagline mb-4 text-xs">Choose your journey</p>
+            <h2 className="max-w-2xl text-4xl leading-tight md:text-5xl">Built for every seat in the car.</h2>
+          </div>
+          <p className="max-w-md leading-relaxed">One connected community for learning, teaching and supporting safer drivers.</p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {roles.map((role) => (
+            <Link key={role.to} to={role.to} className="role-card group flex h-full flex-col">
+              <div className="relative h-72 overflow-hidden">
+                <img
+                  src={role.image}
+                  alt={role.alt}
+                  width={912}
+                  height={1056}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute left-5 top-5 rounded-full bg-card px-3 py-1.5 text-xs font-extrabold tracking-widest text-primary shadow-sm">
+                  {role.number}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <Chip className="self-start">{role.chip}</Chip>
+                <h3 className="mt-5 text-2xl leading-tight">{role.title}</h3>
+                <p className="mt-3 leading-relaxed">{role.body}</p>
+                <ul className="mt-6 space-y-3">
+                  {role.points.map((point) => (
+                    <li key={point} className="flex items-center gap-3 text-sm font-semibold text-foreground">
+                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-surface text-primary">
+                        <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-auto flex items-center justify-between border-t pt-6 font-extrabold text-primary">
+                  {role.action}
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-accent transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <ArrowUpRight className="h-5 w-5" aria-hidden />
+                  </span>
+                </span>
+              </div>
             </Link>
           ))}
         </div>
@@ -91,14 +185,14 @@ function Index() {
       </Section>
 
       <Section warm className="text-center">
+        <p className="tagline mb-4 text-xs">Your next drive starts here</p>
         <h2 className="text-3xl md:text-4xl">Ready to start?</h2>
+        <p className="mx-auto mt-4 max-w-xl">Choose your role and discover the people who can help you move forward.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link to="/learners" className="btn-primary">Create a learner account</Link>
-          <Link to="/instructors" className="btn-primary">Join as an instructor</Link>
-          <Link to="/accompanying-drivers" className="btn-primary">Become a practice sponsor</Link>
+          <Link to="/instructors" className="btn-ghost">Join as an instructor</Link>
+          <Link to="/accompanying-drivers" className="btn-ghost">Become a practice sponsor</Link>
         </div>
-        <p className="tagline mt-12 text-[10px]">Get the app</p>
-        <StoreBadges className="mt-4 justify-center" large />
       </Section>
     </>
   );

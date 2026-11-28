@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Callout, Card, PageHero, Section, Stat, Steps, fatalStatNote, meta } from "@/components/site";
-
-void Callout; void Card; void Stat; void Steps; void fatalStatNote;
+import { Callout, Card, PageHero, Section, Stat, meta } from "@/components/site";
+import instructorImage from "@/assets/driving-instructor.jpg";
 
 export const Route = createFileRoute("/instructors")({
   head: () => meta("Instructors", "Create your professional profile and get found by learners near you."),
@@ -11,7 +10,13 @@ export const Route = createFileRoute("/instructors")({
 function InstructorsPage() {
   return (
     <>
-      <PageHero eyebrow="For instructors" title="Get found by learners near you." body="Create your professional profile, show your availability, receive learner enquiries, and manage bookings in one place." />
+      <PageHero
+        eyebrow="For instructors"
+        title="Get found by learners near you."
+        body="Create your professional profile, show your availability, receive learner enquiries, and manage bookings in one place."
+        image={instructorImage}
+        imageAlt="A professional driving instructor beside a red car"
+      />
       <Section warm>
         <h2 className="text-3xl">Turn empty hours into bookings.</h2>
         <p className="mt-3 max-w-2xl">Let learners discover your availability and contact you when they are ready to learn.</p>

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Callout, Card, PageHero, Section, Stat, Steps, fatalStatNote, meta } from "@/components/site";
-
-void Callout; void Card; void Stat; void Steps; void fatalStatNote;
+import { Callout, Card, PageHero, Section, Stat, fatalStatNote, meta } from "@/components/site";
+import accompanyingImage from "@/assets/accompanying-driver.jpg";
 
 export const Route = createFileRoute("/accompanying-drivers")({
   head: () => meta("Accompanying drivers", "Help a learner practise safely as an eligible accompanying driver."),
@@ -11,7 +10,13 @@ export const Route = createFileRoute("/accompanying-drivers")({
 function AccompanyingDriversPage() {
   return (
     <>
-      <PageHero eyebrow="For practice sponsors" title="Make a difference from the passenger seat." body="If you are an eligible accompanying driver, you can connect with learners nearby, arrange supervised practice, and help someone build confidence behind the wheel." />
+      <PageHero
+        eyebrow="For practice sponsors"
+        title="Make a difference from the passenger seat."
+        body="If you are an eligible accompanying driver, you can connect with learners nearby, arrange supervised practice, and help someone build confidence behind the wheel."
+        image={accompanyingImage}
+        imageAlt="An accompanying driver supporting a learner during practice"
+      />
       <Section warm>
         <h2 className="text-3xl">Supervised practice matters.</h2>
         <p className="mt-3 max-w-2xl">Learners need professional instruction — and they also need opportunities to practise safely between lessons.</p>
