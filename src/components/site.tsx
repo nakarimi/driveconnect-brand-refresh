@@ -69,6 +69,7 @@ export function Footer() {
     { to: "/terms", label: "Terms" },
     { to: "/privacy", label: "Privacy" },
     { to: "/gdpr", label: "GDPR" },
+    { to: "/disclaimer", label: "Disclaimer" },
   ] as const;
   return (
     <footer id="get-the-app" className="border-t bg-warm">

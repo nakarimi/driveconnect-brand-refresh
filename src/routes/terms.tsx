@@ -1,18 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Callout, Card, PageHero, Section, Stat, Steps, fatalStatNote, meta } from "@/components/site";
-
-void Callout; void Card; void Stat; void Steps; void fatalStatNote;
+import { meta } from "@/components/site";
+import { LegalPage } from "@/components/legal-doc";
+import { legal } from "@/content/legal";
 
 export const Route = createFileRoute("/terms")({
-  head: () => meta("Terms of use", "DriveConnect terms of use."),
-  component: TermsPage,
+  head: () => meta("Terms of Service and Acceptable Use Policy", "The rules for using the DriverConnect app: eligibility, roles, acceptable use, safety and liability."),
+  component: () => <LegalPage doc={legal.terms} />,
 });
-
-function TermsPage() {
-  return (
-    <>
-      <PageHero title="Terms of use" />
-      <Section><Callout>The full terms of use text will be added here.</Callout></Section>
-    </>
-  );
-}

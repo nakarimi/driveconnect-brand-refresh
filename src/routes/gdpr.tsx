@@ -1,18 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Callout, Card, PageHero, Section, Stat, Steps, fatalStatNote, meta } from "@/components/site";
+import { meta } from "@/components/site";
+import { LegalPage } from "@/components/legal-doc";
+import { legal } from "@/content/legal";
 
-void Callout; void Card; void Stat; void Steps; void fatalStatNote;
+const ids = ["s-10", "s-11", "s-12"];
+const doc = { title: "Your GDPR rights", sections: legal.privacy.sections.filter((s) => ids.includes(s.id)) };
 
 export const Route = createFileRoute("/gdpr")({
-  head: () => meta("GDPR", "DriveConnect gdpr."),
-  component: GdprPage,
+  head: () => meta("Your GDPR rights", "Your data rights with DriverConnect: access, erasure, account deletion and complaints to the Data Protection Commission."),
+  component: () => <LegalPage doc={doc} intro="Taken from our full Privacy policy." />,
 });
-
-function GdprPage() {
-  return (
-    <>
-      <PageHero title="GDPR" />
-      <Section><Callout>The full gdpr text will be added here.</Callout></Section>
-    </>
-  );
-}

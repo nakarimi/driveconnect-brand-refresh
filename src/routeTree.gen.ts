@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccompanyingDriversRouteImport } from './routes/accompanying-drivers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GdprRouteImport } from './routes/gdpr'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
@@ -34,6 +35,11 @@ const AccompanyingDriversRoute = AccompanyingDriversRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accompanying-drivers': typeof AccompanyingDriversRoute
   '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
   '/gdpr': typeof GdprRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accompanying-drivers': typeof AccompanyingDriversRoute
   '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
   '/gdpr': typeof GdprRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/accompanying-drivers': typeof AccompanyingDriversRoute
   '/contact': typeof ContactRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
   '/gdpr': typeof GdprRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accompanying-drivers'
     | '/contact'
+    | '/disclaimer'
     | '/faq'
     | '/gdpr'
     | '/how-it-works'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accompanying-drivers'
     | '/contact'
+    | '/disclaimer'
     | '/faq'
     | '/gdpr'
     | '/how-it-works'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accompanying-drivers'
     | '/contact'
+    | '/disclaimer'
     | '/faq'
     | '/gdpr'
     | '/how-it-works'
@@ -163,6 +175,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccompanyingDriversRoute: typeof AccompanyingDriversRoute
   ContactRoute: typeof ContactRoute
+  DisclaimerRoute: typeof DisclaimerRoute
   FaqRoute: typeof FaqRoute
   GdprRoute: typeof GdprRoute
   HowItWorksRoute: typeof HowItWorksRoute
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -259,6 +279,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccompanyingDriversRoute: AccompanyingDriversRoute,
   ContactRoute: ContactRoute,
+  DisclaimerRoute: DisclaimerRoute,
   FaqRoute: FaqRoute,
   GdprRoute: GdprRoute,
   HowItWorksRoute: HowItWorksRoute,
