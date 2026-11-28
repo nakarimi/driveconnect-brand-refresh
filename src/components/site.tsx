@@ -8,9 +8,9 @@ import { useState, type ReactNode } from "react";
 export const APP_STORE_URL = "#get-the-app";
 export const GOOGLE_PLAY_URL = "#get-the-app";
 
-function AppleGlyph() {
+function AppleGlyph({ large = false }: { large?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden>
+    <svg viewBox="0 0 24 24" className={large ? "h-8 w-8 shrink-0" : "h-6 w-6 shrink-0"} aria-hidden>
       <path
         fill="var(--accent-brand)"
         d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.737 0-2.197.91-3.62.91-1.408 0-2.483-1.4-3.47-2.76C3.143 18.5 2 14.96 2 11.64c0-4.65 3.04-7.12 6.02-7.12 1.59 0 2.91 1.05 3.91 1.05.945 0 2.53-1.12 4.275-1.12.64 0 2.18.06 3.32 1.01-1.32.08-3.24 1.01-3.24 3.53 0 2.86 2.56 3.82 2.56 3.83-.03.09-.41 1.38-1.37 2.75z"
@@ -19,9 +19,9 @@ function AppleGlyph() {
   );
 }
 
-function PlayGlyph() {
+function PlayGlyph({ large = false }: { large?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden>
+    <svg viewBox="0 0 24 24" className={large ? "h-8 w-8 shrink-0" : "h-6 w-6 shrink-0"} aria-hidden>
       <path fill="#00c0ff" d="M3.6 1.6 12.6 12 3.6 22.4Z" />
       <path fill="#ff4b3e" d="M3.6 1.6 16.6 8.9 12.6 12Z" />
       <path fill="#00d97c" d="M3.6 22.4 16.6 15.1 12.6 12Z" />
@@ -35,24 +35,49 @@ const stores = {
   google: { href: GOOGLE_PLAY_URL, eyebrow: "Get it on", label: "Google Play" },
 } as const;
 
-export function StoreBadge({ store, className = "" }: { store: keyof typeof stores; className?: string }) {
+export function StoreBadge({
+  store,
+  className = "",
+  large = false,
+}: {
+  store: keyof typeof stores;
+  className?: string;
+  large?: boolean;
+}) {
   const s = stores[store];
   const external = s.href.startsWith("http");
   return (
     <a
       href={s.href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`store-badge ${className}`}
+      className={`store-badge ${large ? "store-badge-lg" : ""} ${className}`}
       aria-label={`${s.eyebrow} ${s.label}`}
     >
-      {store === "apple" ? <AppleGlyph /> : <PlayGlyph />}
+      {store === "apple" ? <AppleGlyph large={large} /> : <PlayGlyph large={large} />}
       <span className="leading-none">
-        <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+        <span
+          className={`block font-bold uppercase tracking-[0.14em] text-muted-foreground ${
+            large ? "text-[11px]" : "text-[9px]"
+          }`}
+        >
           {s.eyebrow}
         </span>
-        <span className="mt-1 block text-[15px] font-extrabold tracking-tight text-foreground">{s.label}</span>
+        <span
+          className={`mt-1 block font-extrabold tracking-tight text-foreground ${large ? "text-lg" : "text-[15px]"}`}
+        >
+          {s.label}
+        </span>
       </span>
     </a>
+  );
+}
+
+export function StoreBadges({ className = "", large = false }: { className?: string; large?: boolean }) {
+  return (
+    <div className={`flex flex-wrap gap-3 ${className}`}>
+      <StoreBadge store="apple" large={large} />
+      <StoreBadge store="google" large={large} />
+    </div>
   );
 }
 
@@ -96,8 +121,6 @@ export function Header() {
         </nav>
         <div className="hidden items-center gap-3 sm:flex">
           <a href="#get-the-app" className="hidden text-sm font-semibold text-primary lg:block">Log in</a>
-          <StoreBadge store="apple" />
-          <StoreBadge store="google" />
         </div>
         <button className="btn-ghost px-4 py-2 text-sm xl:hidden" onClick={() => setOpen(!open)} aria-expanded={open}>
           Menu
@@ -110,10 +133,6 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <StoreBadge store="apple" className="justify-center" />
-            <StoreBadge store="google" className="justify-center" />
-          </div>
         </nav>
       )}
     </header>
