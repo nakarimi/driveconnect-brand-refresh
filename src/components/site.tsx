@@ -123,7 +123,6 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a href="#get-the-app" className="hidden shrink-0 text-sm font-semibold text-primary lg:block">Log in</a>
       </div>
     </header>
   );
