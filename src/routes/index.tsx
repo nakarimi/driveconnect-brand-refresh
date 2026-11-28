@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Callout, Card, Chip, Section, Stat, Steps, fatalStatNote, meta } from "@/components/site";
+import { Callout, Card, Chip, Section, Stat, Steps, StoreBadges, fatalStatNote, meta } from "@/components/site";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -30,6 +30,8 @@ function Index() {
             <Link to="/learners" className="btn-primary">I'm learning to drive</Link>
             <Link to="/instructors" className="btn-ghost">I teach or accompany</Link>
           </div>
+          <p className="tagline mt-9 text-[10px]">Get the app</p>
+          <StoreBadges className="mt-3" large />
           <p className="mt-5 text-sm">Free to join. You must be 18 or older.</p>
         </div>
         <div className="relative rounded-[28px] bg-warm p-8">
@@ -95,6 +97,8 @@ function Index() {
           <Link to="/instructors" className="btn-primary">Join as an instructor</Link>
           <Link to="/accompanying-drivers" className="btn-primary">Become a practice sponsor</Link>
         </div>
+        <p className="tagline mt-12 text-[10px]">Get the app</p>
+        <StoreBadges className="mt-4 justify-center" large />
       </Section>
     </>
   );

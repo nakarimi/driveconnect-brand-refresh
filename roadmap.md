@@ -1,7 +1,8 @@
 # Roadmap
 
 ## Done
-- Big App Store and Google Play buttons in the header (also in the mobile menu and footer).
+- Big App Store and Google Play buttons moved out of the top bar and into the main page content (hero and the "Ready to start?" section), plus the footer.
+- Top bar lists every menu item directly: Learners, Instructors, Accompanying drivers, How it works, Safety. No menu button, no extra step.
 
 ## Open
 - Replace the placeholder store links with the real App Store and Google Play URLs when Nasser sends them.
