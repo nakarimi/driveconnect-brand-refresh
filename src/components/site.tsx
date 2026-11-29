@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
+import logoAsset from "@/assets/learner-car-logo.png.asset.json";
 
 /*
  * Store links. The brief says not to invent App Store or Google Play URLs, so
@@ -84,11 +85,14 @@ export function StoreBadges({ className = "", large = false, mobileStack = false
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="DriverConnect home">
-      <span className="logo-orb relative grid h-10 w-10 place-items-center rounded-full sm:h-11 sm:w-11">
-        <svg viewBox="0 0 24 24" className="h-6 w-6 fill-primary-foreground" aria-hidden>
-          <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11zm2.2-.5h9.6l-1.1-3.4a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7.5 14.5a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zm9 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z" />
-        </svg>
-        <span className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-card bg-[var(--dot)]" />
+      <span className="logo-orb grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full sm:h-11 sm:w-11">
+        <img
+          src={logoAsset.url}
+          alt=""
+          width={44}
+          height={44}
+          className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+        />
       </span>
       <span className="leading-none">
         <span className="wordmark block text-lg sm:text-xl">DriverConnect</span>
