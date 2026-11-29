@@ -22,7 +22,11 @@ function AppleGlyph({ large = false }: { large?: boolean }) {
 
 function PlayGlyph({ large = false }: { large?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={large ? "h-8 w-8 shrink-0" : "h-6 w-6 shrink-0"} aria-hidden>
+    <svg
+      viewBox="0 0 24 24"
+      className={`shrink-0 translate-y-[1px] scale-[1.06] ${large ? "h-8 w-8" : "h-6 w-6"}`}
+      aria-hidden
+    >
       <path fill="#00c0ff" d="M3.6 1.6 12.6 12 3.6 22.4Z" />
       <path fill="#ff4b3e" d="M3.6 1.6 16.6 8.9 12.6 12Z" />
       <path fill="#00d97c" d="M3.6 22.4 16.6 15.1 12.6 12Z" />
@@ -55,16 +59,23 @@ export function StoreBadge({
       aria-label={`${s.eyebrow} ${s.label}`}
     >
       {store === "apple" ? <AppleGlyph large={large} /> : <PlayGlyph large={large} />}
-      <span className="leading-none">
+      {/*
+       * The text column is a fixed width so the Apple and Google buttons come out
+       * exactly the same size even though the wording differs. Tight line heights
+       * keep the two lines' optical centre level with the icon.
+       */}
+      <span className={`flex flex-col justify-center whitespace-nowrap ${large ? "w-[9rem]" : "w-[7.5rem]"}`}>
         <span
-          className={`block font-bold uppercase tracking-[0.14em] text-muted-foreground ${
+          className={`block font-bold uppercase tracking-[0.14em] text-muted-foreground leading-[1.15] ${
             large ? "text-[11px]" : "text-[9px]"
           }`}
         >
           {s.eyebrow}
         </span>
         <span
-          className={`mt-1 block font-extrabold tracking-tight text-foreground ${large ? "text-lg" : "text-[15px]"}`}
+          className={`mt-[3px] block font-extrabold tracking-tight text-foreground leading-[1.08] ${
+            large ? "text-lg" : "text-[15px]"
+          }`}
         >
           {s.label}
         </span>
