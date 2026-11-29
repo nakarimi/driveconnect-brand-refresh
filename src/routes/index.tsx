@@ -59,8 +59,8 @@ function Index() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-10 md:grid-cols-[1.02fr_0.98fr] md:py-16 lg:gap-16">
           <div>
             <div className="mb-10">
-              <p className="tagline mb-3 text-[10px]">Get the DriveConnect app</p>
-              <StoreBadges large />
+              <p className="tagline mb-3 text-[10px]">Get the DriverConnect app</p>
+              <StoreBadges large mobileStack />
             </div>
             <p className="tagline mb-5 text-xs">Ireland · Driving support</p>
             <h1 className="max-w-xl text-5xl leading-[1.03] md:text-6xl xl:text-7xl">Learn. Practise. Drive with confidence.</h1>
@@ -168,8 +168,8 @@ function Index() {
       <Section warm>
         <h2 className="mb-8 text-3xl md:text-4xl">Driving in Ireland</h2>
         <div className="grid gap-5 md:grid-cols-3">
-          <Stat figure="389,000+" source="Irish market figure, 2025. Not DriveConnect users.">current learner permits in Ireland in 2025.</Stat>
-          <Stat figure="2,700+" source="RSA figure. Not DriveConnect users.">RSA-approved driving instructors in Ireland.</Stat>
+          <Stat figure="389,000+" source="Irish market figure, 2025. Not DriverConnect users.">current learner permits in Ireland in 2025.</Stat>
+          <Stat figure="2,700+" source="RSA figure. Not DriverConnect users.">RSA-approved driving instructors in Ireland.</Stat>
           <Stat figure="27 of 34" source={fatalStatNote}>learner drivers involved in fatal collisions were unaccompanied.</Stat>
         </div>
       </Section>
@@ -179,7 +179,7 @@ function Index() {
         <div className="grid gap-5 md:grid-cols-3">
           <Card title="Verify it yourself" tint>Check qualifications and insurance before any lesson or practice.</Card>
           <Card title="Meet when comfortable" tint>Only meet when you are comfortable. Prefer a public place.</Card>
-          <Card title="Agreed between you" tint>DriveConnect does not take payment or supervise the journey.</Card>
+          <Card title="Agreed between you" tint>DriverConnect does not take payment or supervise the journey.</Card>
         </div>
         <div className="mt-6"><Callout>Read our <Link to="/safety" className="font-bold text-primary">safety advice</Link> before you meet anyone.</Callout></div>
       </Section>

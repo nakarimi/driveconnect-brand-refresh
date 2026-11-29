@@ -28,7 +28,7 @@ function AccompanyingDriversPage() {
       </Section>
       <Section className="space-y-6">
         <div className="max-w-md"><Stat figure="27 of 34" source={fatalStatNote}>learner drivers involved in fatal collisions were unaccompanied.</Stat></div>
-        <Callout>DriveConnect accompanying drivers provide supervised practice support, not professional driving instruction. Paid driving instruction must be provided by an appropriately authorised driving instructor.</Callout>
+        <Callout>DriverConnect accompanying drivers provide supervised practice support, not professional driving instruction. Paid driving instruction must be provided by an appropriately authorised driving instructor.</Callout>
         <div><a href="#get-the-app" className="btn-primary">Become a Practice Sponsor</a><p className="mt-3 text-sm">Help someone practise. Support safer roads.</p></div>
       </Section>
     </>

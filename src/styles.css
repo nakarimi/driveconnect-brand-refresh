@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* DriveConnect app palette — the only theme. No navy, black or purple. */
+/* DriverConnect app palette — the only theme. No navy, black or purple. */
 :root {
   --bg: #fff8f6;
   --bg-warm: #fff2ef;

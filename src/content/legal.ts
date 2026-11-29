@@ -60,7 +60,7 @@ export const legal: Record<"terms" | "privacy" | "disclaimer", LegalDoc> = {
      "Share, sell or transfer your account to another person.",
      "Attempt to access another user's account.",
      "Misrepresent your identity, qualifications, professional status or experience.",
-     "You are responsible for maintaining the security of your account credentials and for notifying DriverConnect if you suspect unauthorized access.",
+     "You are responsible for maintaining the security of your account credentials and for notifying DriverConnect if you suspect unauthorised access.",
      "DriverConnect currently uses email verification. Email verification confirms access to an email address; it does not verify a person's identity, professional qualifications, driving-instructor authorisation, insurance or background."
     ]
    },
@@ -124,7 +124,7 @@ export const legal: Record<"terms" | "privacy" | "disclaimer", LegalDoc> = {
      "Share another person's private information without an appropriate lawful basis or required permission.",
      "Infringe intellectual property, confidentiality or other third-party rights.",
      "Use DriverConnect to facilitate violence, exploitation, blackmail or criminal activity.",
-     "Attempt unauthorized access to DriverConnect systems or other users' information.",
+     "Attempt unauthorised access to DriverConnect systems or other users' information.",
      "Interfere with platform security, availability or normal operation.",
      "Scrape, collect or use personal data from the platform in ways prohibited by law or these Terms."
     ]

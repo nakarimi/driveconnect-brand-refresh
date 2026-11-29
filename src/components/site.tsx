@@ -72,18 +72,18 @@ export function StoreBadge({
   );
 }
 
-export function StoreBadges({ className = "", large = false }: { className?: string; large?: boolean }) {
+export function StoreBadges({ className = "", large = false, mobileStack = false }: { className?: string; large?: boolean; mobileStack?: boolean }) {
   return (
-    <div className={`flex flex-wrap gap-3 ${className}`}>
-      <StoreBadge store="apple" large={large} />
-      <StoreBadge store="google" large={large} />
+    <div className={`${mobileStack ? "grid grid-cols-1 sm:flex sm:flex-wrap" : "flex flex-wrap"} gap-3 ${className}`}>
+      <StoreBadge store="apple" large={large} className={mobileStack ? "h-16 w-full justify-center sm:w-auto" : ""} />
+      <StoreBadge store="google" large={large} className={mobileStack ? "h-16 w-full justify-center sm:w-auto" : ""} />
     </div>
   );
 }
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="DriveConnect home">
+    <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="DriverConnect home">
       <span className="logo-orb relative grid h-10 w-10 place-items-center rounded-full sm:h-11 sm:w-11">
         <svg viewBox="0 0 24 24" className="h-6 w-6 fill-primary-foreground" aria-hidden>
           <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11zm2.2-.5h9.6l-1.1-3.4a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7.5 14.5a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zm9 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z" />
@@ -91,7 +91,7 @@ export function Logo() {
         <span className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-card bg-[var(--dot)]" />
       </span>
       <span className="leading-none">
-        <span className="wordmark block text-lg sm:text-xl">DriveConnect</span>
+        <span className="wordmark block text-lg sm:text-xl">DriverConnect</span>
         <span className="tagline mt-1 hidden text-[9px] sm:block">Precision learning</span>
       </span>
     </Link>
@@ -161,8 +161,8 @@ export function Footer() {
       </div>
       <div className="border-t border-divider">
         <div className="mx-auto max-w-6xl space-y-2 px-6 py-6 text-sm">
-          <p>DriveConnect is an intermediary. It does not provide lessons, verify qualifications, or process payments.</p>
-          <p>You must be 18 or older to use DriveConnect. © {new Date().getFullYear()} DriverConnect.</p>
+          <p>DriverConnect is an intermediary. It does not provide lessons, verify qualifications, or process payments.</p>
+          <p>You must be 18 or older to use DriverConnect. © {new Date().getFullYear()} DriverConnect.</p>
         </div>
       </div>
     </footer>
@@ -263,9 +263,9 @@ export const fatalStatNote =
 export function meta(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | DriveConnect` },
+      { title: `${title} | DriverConnect` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} | DriveConnect` },
+      { property: "og:title", content: `${title} | DriverConnect` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
