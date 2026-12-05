@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
-import logoAsset from "@/assets/learner-car-logo.png.asset.json";
+import logoUrl from "@/assets/learner-car-logo.png";
 
 /*
  * Store links. The brief says not to invent App Store or Google Play URLs, so
@@ -98,7 +98,7 @@ export function Logo() {
     <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="DriverConnect home">
       <span className="logo-orb grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full sm:h-11 sm:w-11">
         <img
-          src={logoAsset.url}
+          src={logoUrl}
           alt=""
           width={44}
           height={44}
