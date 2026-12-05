@@ -111,7 +111,7 @@ function Index() {
         <div className="grid gap-5 md:grid-cols-3">
           <Stat figure="389,000+" source="Irish market figure, 2025. Not DriverConnect users.">current learner permits in Ireland in 2025.</Stat>
           <Stat figure="2,700+" source="RSA figure. Not DriverConnect users.">RSA-approved driving instructors in Ireland.</Stat>
-          <Stat figure="27 of 34" source={fatalStatNote}>learner drivers involved in fatal collisions were <mark className="rounded-md bg-primary px-1.5 py-0.5 font-extrabold text-white shadow-[0_4px_12px_rgba(212,30,36,0.35)]">unaccompanied</mark>.</Stat>
+          <Stat figure="27 of 34" source={fatalStatNote}>learner drivers involved in fatal collisions were <span className="underline decoration-primary decoration-2 underline-offset-4">unaccompanied</span>.</Stat>
         </div>
       </Section>
 
