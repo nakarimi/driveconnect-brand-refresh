@@ -123,7 +123,7 @@ const nav = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/60 bg-background/55 shadow-[0_8px_30px_rgba(57,37,42,0.08)] backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-6 sm:px-6">
         <Logo />
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold sm:flex-1 sm:flex-nowrap sm:gap-6">

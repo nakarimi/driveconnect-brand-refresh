@@ -62,7 +62,10 @@ function Index() {
               <p className="tagline mb-3 text-[10px]">Get the DriverConnect app</p>
               <StoreBadges large mobileStack />
             </div>
-            <p className="tagline mb-5 text-xs">Ireland · Driving support</p>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-border bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
+              <span className="rounded-full bg-primary px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">Free</span>
+              <span className="text-sm font-bold text-foreground">Build skills. Gain confidence. Drive safely.</span>
+            </div>
             <h1 className="max-w-xl text-5xl leading-[1.03] md:text-6xl xl:text-7xl">Learn. Practise. Drive with confidence.</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed">
               Find driving instructors and accompanying drivers near you. Arrange lessons, get supervised practice, and keep progress in one place.
@@ -104,6 +107,15 @@ function Index() {
       </section>
 
       <Section warm>
+        <h2 className="mb-8 text-3xl md:text-4xl">Driving in Ireland</h2>
+        <div className="grid gap-5 md:grid-cols-3">
+          <Stat figure="389,000+" source="Irish market figure, 2025. Not DriverConnect users.">current learner permits in Ireland in 2025.</Stat>
+          <Stat figure="2,700+" source="RSA figure. Not DriverConnect users.">RSA-approved driving instructors in Ireland.</Stat>
+          <Stat figure="27 of 34" source={fatalStatNote}>learner drivers involved in fatal collisions were <span className="underline decoration-primary decoration-2 underline-offset-4">unaccompanied</span>.</Stat>
+        </div>
+      </Section>
+
+      <Section>
         <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <p className="tagline mb-4 text-xs">Choose your journey</p>
@@ -153,7 +165,7 @@ function Index() {
         </div>
       </Section>
 
-      <Section>
+      <Section warm>
         <h2 className="mb-8 text-3xl md:text-4xl">How it works</h2>
         <Steps
           items={[
@@ -163,15 +175,6 @@ function Index() {
             { title: "Message and arrange directly", body: "Agree time, place and terms between yourselves." },
           ]}
         />
-      </Section>
-
-      <Section warm>
-        <h2 className="mb-8 text-3xl md:text-4xl">Driving in Ireland</h2>
-        <div className="grid gap-5 md:grid-cols-3">
-          <Stat figure="389,000+" source="Irish market figure, 2025. Not DriverConnect users.">current learner permits in Ireland in 2025.</Stat>
-          <Stat figure="2,700+" source="RSA figure. Not DriverConnect users.">RSA-approved driving instructors in Ireland.</Stat>
-          <Stat figure="27 of 34" source={fatalStatNote}>learner drivers involved in fatal collisions were unaccompanied.</Stat>
-        </div>
       </Section>
 
       <Section>
