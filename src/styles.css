@@ -42,6 +42,8 @@
 
   --gradient-orb: linear-gradient(135deg, var(--accent-brand), var(--accent-dark));
   --shadow-button: 0 14px 28px rgba(212, 30, 36, 0.28);
+  /* Brand-coloured ambient shadow for the logo badge. */
+  --shadow-orb: 0 8px 18px rgba(212, 30, 36, 0.22), 0 2px 5px rgba(57, 37, 42, 0.10);
 }
 
 @theme inline {
@@ -159,9 +161,23 @@
   color: color-mix(in oklab, var(--text) 68%, transparent);
 }
 
+/*
+ * Logo badge: a 1px light ring inside the edge keeps the circle crisp, a 1px
+ * soft-brand ring outside separates it from the page, and the layered shadow
+ * lifts it off the background.
+ */
 @utility logo-orb {
   background: var(--gradient-orb);
-  box-shadow: var(--shadow-button);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, #fff 42%, transparent),
+    inset 0 -7px 12px color-mix(in oklab, var(--accent-dark) 55%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--accent-soft) 85%, transparent),
+    var(--shadow-orb);
+}
+
+/* The mark itself: a faint drop shadow so the white car lifts off the red. */
+@utility logo-mark {
+  filter: drop-shadow(0 1px 1.5px color-mix(in oklab, var(--accent-dark) 60%, transparent));
 }
 
 @layer base {

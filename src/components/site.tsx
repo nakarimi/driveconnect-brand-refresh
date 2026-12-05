@@ -102,7 +102,7 @@ export function Logo() {
           alt=""
           width={44}
           height={44}
-          className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+          className="logo-mark h-8 w-8 object-contain sm:h-9 sm:w-9"
         />
       </span>
       <span className="leading-none">
