@@ -24,7 +24,7 @@ function LearnersPage() {
         <Card title="Find practice support">Connect with a suitable accompanying driver so you can get more supervised practice between professional lessons.</Card>
         <Card title="Track your progress">Keep your lessons, practice sessions, feedback and next steps together in one place.</Card>
       </div></Section>
-      <Section><div className="max-w-md"><Stat figure="389,000+" source="Irish market figure. Not DriveConnect users.">Ireland had more than 389,000 current learner permits in 2025.</Stat></div></Section>
+      <Section><div className="max-w-md"><Stat figure="389,000+" source="Irish market figure. Not DriverConnect users.">Ireland had more than 389,000 current learner permits in 2025.</Stat></div></Section>
     </>
   );
 }

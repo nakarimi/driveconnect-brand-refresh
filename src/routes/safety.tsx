@@ -11,7 +11,7 @@ export const Route = createFileRoute("/safety")({
 function SafetyPage() {
   return (
     <>
-      <PageHero eyebrow="Safety" title="You check the person. We connect you." body="DriveConnect is an intermediary. It does not provide lessons, employ instructors or accompanying drivers, supervise meetings, or process payments." />
+      <PageHero eyebrow="Safety" title="You check the person. We connect you." body="DriverConnect is an intermediary. It does not provide lessons, employ instructors or accompanying drivers, supervise meetings, or process payments." />
       <Section warm><div className="grid gap-5 md:grid-cols-2">
         <Card title="Before a paid lesson">Check the instructor's authorisation and insurance yourself.</Card>
         <Card title="Before practice">Confirm the accompanying driver may legally accompany a learner and that the vehicle is insured for a learner.</Card>

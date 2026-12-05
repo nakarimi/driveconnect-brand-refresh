@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
+import logoAsset from "@/assets/learner-car-logo.png.asset.json";
 
 /*
  * Store links. The brief says not to invent App Store or Google Play URLs, so
@@ -21,7 +22,11 @@ function AppleGlyph({ large = false }: { large?: boolean }) {
 
 function PlayGlyph({ large = false }: { large?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={large ? "h-8 w-8 shrink-0" : "h-6 w-6 shrink-0"} aria-hidden>
+    <svg
+      viewBox="0 0 24 24"
+      className={`shrink-0 translate-y-[1px] scale-[1.06] ${large ? "h-8 w-8" : "h-6 w-6"}`}
+      aria-hidden
+    >
       <path fill="#00c0ff" d="M3.6 1.6 12.6 12 3.6 22.4Z" />
       <path fill="#ff4b3e" d="M3.6 1.6 16.6 8.9 12.6 12Z" />
       <path fill="#00d97c" d="M3.6 22.4 16.6 15.1 12.6 12Z" />
@@ -54,16 +59,23 @@ export function StoreBadge({
       aria-label={`${s.eyebrow} ${s.label}`}
     >
       {store === "apple" ? <AppleGlyph large={large} /> : <PlayGlyph large={large} />}
-      <span className="leading-none">
+      {/*
+       * The text column is a fixed width so the Apple and Google buttons come out
+       * exactly the same size even though the wording differs. Tight line heights
+       * keep the two lines' optical centre level with the icon.
+       */}
+      <span className={`flex flex-col justify-center whitespace-nowrap ${large ? "w-[9rem]" : "w-[7.5rem]"}`}>
         <span
-          className={`block font-bold uppercase tracking-[0.14em] text-muted-foreground ${
+          className={`block font-bold uppercase tracking-[0.14em] text-muted-foreground leading-[1.15] ${
             large ? "text-[11px]" : "text-[9px]"
           }`}
         >
           {s.eyebrow}
         </span>
         <span
-          className={`mt-1 block font-extrabold tracking-tight text-foreground ${large ? "text-lg" : "text-[15px]"}`}
+          className={`mt-[3px] block font-extrabold tracking-tight text-foreground leading-[1.08] ${
+            large ? "text-lg" : "text-[15px]"
+          }`}
         >
           {s.label}
         </span>
@@ -72,26 +84,29 @@ export function StoreBadge({
   );
 }
 
-export function StoreBadges({ className = "", large = false }: { className?: string; large?: boolean }) {
+export function StoreBadges({ className = "", large = false, mobileStack = false }: { className?: string; large?: boolean; mobileStack?: boolean }) {
   return (
-    <div className={`flex flex-wrap gap-3 ${className}`}>
-      <StoreBadge store="apple" large={large} />
-      <StoreBadge store="google" large={large} />
+    <div className={`${mobileStack ? "grid grid-cols-1 sm:flex sm:flex-wrap" : "flex flex-wrap"} gap-3 ${className}`}>
+      <StoreBadge store="apple" large={large} className={mobileStack ? "h-16 w-full justify-center sm:w-auto" : ""} />
+      <StoreBadge store="google" large={large} className={mobileStack ? "h-16 w-full justify-center sm:w-auto" : ""} />
     </div>
   );
 }
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="DriveConnect home">
-      <span className="logo-orb relative grid h-10 w-10 place-items-center rounded-full sm:h-11 sm:w-11">
-        <svg viewBox="0 0 24 24" className="h-6 w-6 fill-primary-foreground" aria-hidden>
-          <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11zm2.2-.5h9.6l-1.1-3.4a.6.6 0 0 0-.6-.4H8.9a.6.6 0 0 0-.6.4zM7.5 14.5a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zm9 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z" />
-        </svg>
-        <span className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-card bg-[var(--dot)]" />
+    <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="DriverConnect home">
+      <span className="logo-orb grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full sm:h-11 sm:w-11">
+        <img
+          src={logoAsset.url}
+          alt=""
+          width={44}
+          height={44}
+          className="logo-mark h-8 w-8 object-contain sm:h-9 sm:w-9"
+        />
       </span>
       <span className="leading-none">
-        <span className="wordmark block text-lg sm:text-xl">DriveConnect</span>
+        <span className="wordmark block text-lg sm:text-xl">DriverConnect</span>
         <span className="tagline mt-1 hidden text-[9px] sm:block">Precision learning</span>
       </span>
     </Link>
@@ -161,8 +176,8 @@ export function Footer() {
       </div>
       <div className="border-t border-divider">
         <div className="mx-auto max-w-6xl space-y-2 px-6 py-6 text-sm">
-          <p>DriveConnect is an intermediary. It does not provide lessons, verify qualifications, or process payments.</p>
-          <p>You must be 18 or older to use DriveConnect. © {new Date().getFullYear()} DriverConnect.</p>
+          <p>DriverConnect is an intermediary. It does not provide lessons, verify qualifications, or process payments.</p>
+          <p>You must be 18 or older to use DriverConnect. © {new Date().getFullYear()} DriverConnect.</p>
         </div>
       </div>
     </footer>
@@ -263,9 +278,9 @@ export const fatalStatNote =
 export function meta(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | DriveConnect` },
+      { title: `${title} | DriverConnect` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} | DriveConnect` },
+      { property: "og:title", content: `${title} | DriverConnect` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

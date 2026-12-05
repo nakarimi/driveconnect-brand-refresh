@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { PageHero, Section, meta } from "@/components/site";
 
 export const Route = createFileRoute("/contact")({
-  head: () => meta("Contact", "Get in touch with DriveConnect support."),
+  head: () => meta("Contact", "Get in touch with DriverConnect support."),
   component: ContactPage,
 });
 
@@ -14,7 +14,7 @@ function ContactPage() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const body = `Name: ${f.name}\nEmail: ${f.email}\nRole: ${f.role}\n\n${f.message}`;
-    window.location.href = `mailto:support@driverconnectapp.com?subject=${encodeURIComponent("DriveConnect enquiry")}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:support@driverconnectapp.com?subject=${encodeURIComponent("DriverConnect enquiry")}&body=${encodeURIComponent(body)}`;
   };
   return (
     <>

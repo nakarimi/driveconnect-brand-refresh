@@ -27,8 +27,8 @@ function InstructorsPage() {
         </div>
       </Section>
       <Section className="space-y-6">
-        <div className="max-w-md"><Stat figure="2,700+" source="RSA figure. Not DriveConnect users.">RSA-approved driving instructors in Ireland. Make it easier for local learners to discover your services.</Stat></div>
-        <Callout>Calling a profile RSA-approved on this site describes the audience. DriveConnect does not check ADI registration.</Callout>
+        <div className="max-w-md"><Stat figure="2,700+" source="RSA figure. Not DriverConnect users.">RSA-approved driving instructors in Ireland. Make it easier for local learners to discover your services.</Stat></div>
+        <Callout>Calling a profile RSA-approved on this site describes the audience. DriverConnect does not check ADI registration.</Callout>
         <a href="#get-the-app" className="btn-primary">Join as an instructor</a>
       </Section>
     </>

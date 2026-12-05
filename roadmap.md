@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Done
+- Correct site branding to DriverConnect and review spelling using Irish English.
+- Stack equal-sized homepage download buttons in one column and two rows on mobile only.
 - Learner, Instructor and Accompanying driver now have large photo-led homepage cards with benefits and clear actions.
 - App download buttons lead the homepage, with new driving photography on the homepage and all three role pages.
 - Big App Store and Google Play buttons moved out of the top bar and into the main page content, plus the footer.
