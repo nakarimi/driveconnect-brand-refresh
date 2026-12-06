@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Confirm contact form submissions are saved in Lovable Cloud, not emailed; VPS delivery remains unverified.
 - Add worldwide cookie consent, persistent privacy settings, and connect the existing free Lovable visit analytics.
 - Correct site branding to DriverConnect and review spelling using Irish English.
 - Stack equal-sized homepage download buttons in one column and two rows on mobile only.
@@ -10,8 +11,7 @@
 - Top bar lists every menu item directly: Learners, Instructors, Accompanying drivers, How it works, Safety. No menu button, no extra step.
 
 ## Open
-- Set up free visit tracking for the Hostinger VPS; awaiting an analytics connection.
-- Explain where contact messages go and check delivery behaviour.
+- Set up free visit tracking for the Hostinger VPS; Google Analytics connection was skipped, awaiting the user’s tracker choice.
 - Replace the placeholder store links with the real App Store and Google Play URLs when Nasser sends them.
   Edit `APP_STORE_URL` and `GOOGLE_PLAY_URL` at the top of `src/components/site.tsx`.
   Until then both buttons scroll to the "Get the app" section at the bottom of the page.
