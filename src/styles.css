@@ -44,6 +44,8 @@
   --shadow-button: 0 14px 28px rgba(212, 30, 36, 0.28);
   /* Brand-coloured ambient shadow for the logo badge. */
   --shadow-orb: 0 8px 18px rgba(212, 30, 36, 0.22), 0 2px 5px rgba(57, 37, 42, 0.10);
+  --consent-backdrop: rgba(57, 37, 42, 0.48);
+  --shadow-consent-panel: 0 20px 60px rgba(57, 37, 42, 0.2);
 }
 
 @theme inline {
@@ -75,6 +77,8 @@
   --color-ring: var(--ring);
   --color-warm: var(--bg-warm);
   --color-surface: var(--surface);
+  --color-consent-backdrop: var(--consent-backdrop);
+  --shadow-consent: var(--shadow-consent-panel);
 }
 
 @utility btn-primary {

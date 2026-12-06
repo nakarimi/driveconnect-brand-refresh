@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Add worldwide cookie consent, persistent privacy settings, and connect the existing free Lovable visit analytics.
 - Correct site branding to DriverConnect and review spelling using Irish English.
 - Stack equal-sized homepage download buttons in one column and two rows on mobile only.
 - Learner, Instructor and Accompanying driver now have large photo-led homepage cards with benefits and clear actions.
