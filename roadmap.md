@@ -11,7 +11,7 @@
 - Top bar lists every menu item directly: Learners, Instructors, Accompanying drivers, How it works, Safety. No menu button, no extra step.
 
 ## Open
-- Set up free visit tracking for the Hostinger VPS; Google Analytics connection was skipped, awaiting the user’s tracker choice.
+- Connect free Google Analytics for the Hostinger VPS later, when Nasser supplies a measurement ID; leave tracking unchanged until then.
 - Replace the placeholder store links with the real App Store and Google Play URLs when Nasser sends them.
   Edit `APP_STORE_URL` and `GOOGLE_PLAY_URL` at the top of `src/components/site.tsx`.
   Until then both buttons scroll to the "Get the app" section at the bottom of the page.
