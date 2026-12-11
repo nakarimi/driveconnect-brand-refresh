@@ -1,8 +1,8 @@
 # Roadmap
 
 ## Done
-- Park the homepage slogan under the top bar while its phrases light up, and walk the highlight one phrase at a time so a fast flick still reaches Pass the test.
-- Give the header and footer logo a hover motion that makes the mark lean in.
+- Restore the non-sticky, scroll-only slogan highlight.
+- Enlarge only the car logo on hover, keeping its circle and wordmark still; update the strapline to Better connections, better driving.
 - Slow the homepage slogan sequence: more scroll per phrase and gentler 900ms fades.
 - Move the FREE label out of the slogan pill and into the "Get the DriverConnect app" heading as a red badge.
 - Add "Pass the test." as the slogan's closing phrase, so the scroll sequence runs over four phrases.

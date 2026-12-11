@@ -108,7 +108,7 @@ export function Logo() {
       </span>
       <span className="leading-none">
         <span className="wordmark block text-lg sm:text-xl">DriverConnect</span>
-        <span className="tagline mt-1 hidden text-[9px] sm:block">Precision learning</span>
+        <span className="tagline mt-1 hidden text-[9px] sm:block">Better connections, better driving</span>
       </span>
     </Link>
   );

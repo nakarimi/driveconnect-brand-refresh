@@ -11,4 +11,4 @@
 
 - Consent uses the shared per-purpose module and an inline head default; the root shell owns one banner and permanent settings access so every page, including errors, respects the same choices.
 - The privacy route displays consent as a nonblocking bottom panel with measured page clearance so visitors can read the policy before choosing.
-- Keep slogan scroll state in its isolated component and finish its sequence before it reaches the sticky header, so each phrase remains visible without affecting page layout.
+- Keep slogan state isolated and derive its active phrase directly from scroll position, completing before the header; avoid timers and pinning so the sequence stays aligned with natural page movement.
