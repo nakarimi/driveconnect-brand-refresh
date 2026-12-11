@@ -90,21 +90,24 @@
   background: var(--card);
 }
 
-.slogan-free {
+.free-tag {
   flex-shrink: 0;
   border-radius: 9999px;
-  padding: 0.3rem 0.75rem;
+  padding: 0.28rem 0.7rem;
   background: var(--primary);
   color: var(--primary-foreground);
   font-size: 0.75rem;
   font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  box-shadow: var(--shadow-orb);
 }
 
 .slogan-phrases {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.15rem 0.4rem;
   padding: 0.15rem;
 }
@@ -119,7 +122,7 @@
   font-size: 0.875rem;
   font-weight: 700;
   transform-origin: center;
-  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms ease, background-color 400ms ease, box-shadow 400ms ease;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), color 900ms ease, background-color 900ms ease, box-shadow 900ms ease;
 }
 
 .slogan-phrase[data-active="true"] {

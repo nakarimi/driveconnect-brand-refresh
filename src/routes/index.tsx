@@ -59,7 +59,10 @@ function Index() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-10 md:grid-cols-[1.02fr_0.98fr] md:py-16 lg:gap-16">
           <div className="hero-copy">
             <div className="mb-10">
-              <p className="tagline mb-3 text-[10px]">Get the DriverConnect app</p>
+              <p className="tagline mb-3 flex flex-wrap items-center gap-2 text-[10px]">
+                Get the DriverConnect app
+                <span className="free-tag">Free</span>
+              </p>
               <StoreBadges large mobileStack />
             </div>
             <ScrollSlogan />

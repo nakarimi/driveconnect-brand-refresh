@@ -1,6 +1,9 @@
 # Roadmap
 
 ## Done
+- Slow the homepage slogan sequence: more scroll per phrase and gentler 900ms fades.
+- Move the FREE label out of the slogan pill and into the "Get the DriverConnect app" heading as a red badge.
+- Add "Pass the test." as the slogan's closing phrase, so the scroll sequence runs over four phrases.
 - Highlight and gently magnify the three homepage slogan phrases in sequence on scroll, with a reduced-motion fallback.
 - Swap the scroll-car road shape between the homepage and the instructors page; page content unchanged.
 - Give each page its own road shape for the scroll car, chosen from the address.

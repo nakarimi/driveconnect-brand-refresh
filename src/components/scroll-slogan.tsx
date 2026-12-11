@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
-const phrases = ["Build skills.", "Gain confidence.", "Drive safely."] as const;
+export const phrases = ["Build skills.", "Gain confidence.", "Drive safely.", "Pass the test."] as const;
 
 export function sloganStep(scroll: number, distance: number) {
-  return Math.round(Math.min(1, Math.max(0, scroll / Math.max(1, distance))) * 2);
+  return Math.round(Math.min(1, Math.max(0, scroll / Math.max(1, distance))) * (phrases.length - 1));
 }
 
 export function ScrollSlogan() {
@@ -23,8 +23,10 @@ export function ScrollSlogan() {
       }
       const top = element.getBoundingClientRect().top + window.scrollY;
       const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 80;
-      // Complete the sequence while the slogan is still below the sticky header.
-      setActive(sloganStep(window.scrollY, Math.max(100, top - headerBottom - 80)));
+      // Use every pixel of travel available before the slogan slips under the sticky header,
+      // so each phrase holds for as long as possible.
+      const travel = Math.max(160, top - headerBottom - 40);
+      setActive(sloganStep(window.scrollY, travel));
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -43,8 +45,7 @@ export function ScrollSlogan() {
 
   return (
     <div ref={ref} className="scroll-slogan mb-6" data-step={active}>
-      <span className="slogan-free">Free</span>
-      <span className="sr-only">Build skills. Gain confidence. Drive safely.</span>
+      <span className="sr-only">Build skills. Gain confidence. Drive safely. Pass the test.</span>
       <span className="slogan-phrases" aria-hidden="true">
         {phrases.map((phrase, index) => (
           <span key={phrase} className="slogan-phrase" data-active={active === index}>
