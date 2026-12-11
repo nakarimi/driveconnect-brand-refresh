@@ -5,6 +5,7 @@ import heroImage from "@/assets/driveconnect-hero.jpg";
 import learnerImage from "@/assets/learner-driver.jpg";
 import instructorImage from "@/assets/driving-instructor.jpg";
 import accompanyingImage from "@/assets/accompanying-driver.jpg";
+import { ScrollSlogan } from "@/components/scroll-slogan";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -54,18 +55,17 @@ const roles = [
 function Index() {
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-surface" />
+      <section className="hero-banner relative overflow-clip">
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-10 md:grid-cols-[1.02fr_0.98fr] md:py-16 lg:gap-16">
-          <div>
+          <div className="hero-copy">
             <div className="mb-10">
-              <p className="tagline mb-3 text-[10px]">Get the DriverConnect app</p>
+              <p className="tagline mb-3 flex flex-wrap items-center gap-2 text-[10px]">
+                Get the DriverConnect app
+                <span className="free-tag">Free</span>
+              </p>
               <StoreBadges large mobileStack />
             </div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-border bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
-              <span className="rounded-full bg-primary px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">Free</span>
-              <span className="text-sm font-bold text-foreground">Build skills. Gain confidence. Drive safely.</span>
-            </div>
+            <ScrollSlogan />
             <h1 className="max-w-xl text-5xl leading-[1.03] md:text-6xl xl:text-7xl">Learn. Practise. Drive with confidence.</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed">
               Find driving instructors and accompanying drivers near you. Arrange lessons, get supervised practice, and keep progress in one place.
@@ -81,7 +81,7 @@ function Index() {
 
           <div className="relative pb-5 md:pl-3">
             <div className="absolute -right-5 -top-5 h-28 w-28 rounded-full bg-accent" />
-            <div className="relative overflow-hidden rounded-[32px] border bg-card p-2 shadow-2xl">
+            <div className="hero-photo-motion relative overflow-hidden rounded-[32px] border bg-card p-2 shadow-2xl">
               <div className="relative overflow-hidden rounded-[26px]">
                 <img
                   src={heroImage}
@@ -125,16 +125,18 @@ function Index() {
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {roles.map((role) => (
-            <Link key={role.to} to={role.to} className="role-card group flex h-full flex-col">
-              <div className="relative h-72 overflow-hidden">
-                <img
-                  src={role.image}
-                  alt={role.alt}
-                  width={912}
-                  height={1056}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+            <Link key={role.to} to={role.to} className="role-card motion-reveal group flex h-full flex-col">
+              <div className="relative h-72 overflow-clip">
+                <div className="scroll-image h-full w-full">
+                  <img
+                    src={role.image}
+                    alt={role.alt}
+                    width={912}
+                    height={1056}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
                 <span className="absolute left-5 top-5 rounded-full bg-card px-3 py-1.5 text-xs font-extrabold tracking-widest text-primary shadow-sm">
                   {role.number}
                 </span>
@@ -156,7 +158,7 @@ function Index() {
                 <span className="mt-auto flex items-center justify-between border-t pt-6 font-extrabold text-primary">
                   {role.action}
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-accent transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <ArrowUpRight className="h-5 w-5" aria-hidden />
+                    <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden />
                   </span>
                 </span>
               </div>

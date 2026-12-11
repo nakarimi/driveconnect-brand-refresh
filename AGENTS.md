@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Consent uses the shared per-purpose module and an inline head default; the root shell owns one banner and permanent settings access so every page, including errors, respects the same choices.
+- The privacy route displays consent as a nonblocking bottom panel with measured page clearance so visitors can read the policy before choosing.
+- Keep slogan state isolated and derive its active phrase directly from scroll position, completing before the header; avoid timers and pinning so the sequence stays aligned with natural page movement.

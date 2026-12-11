@@ -13,6 +13,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "../components/site";
+import { CookieConsent, CookieSettingsButton } from "../components/cookie-consent";
+import { ScrollCar } from "../components/scroll-car";
+import { consentDefaults } from "../lib/consent-defaults";
 
 function NotFoundComponent() {
   return (
@@ -95,6 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png?v=3", sizes: "512x512" },
       { rel: "apple-touch-icon", type: "image/png", href: "/apple-touch-icon.png?v=3" },
     ],
+    scripts: [{ children: consentDefaults }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -109,7 +113,11 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div id="consent-page">
+          {children}
+          <div className="border-t bg-warm py-2 text-center"><CookieSettingsButton /></div>
+        </div>
+        <CookieConsent />
         <Scripts />
       </body>
     </html>
@@ -121,6 +129,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ScrollCar />
       <Header />
       <main>
         <Outlet />
