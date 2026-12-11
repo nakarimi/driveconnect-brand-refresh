@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Swap the scroll-car road shape between the homepage and the instructors page; page content unchanged.
 - Give each page its own road shape for the scroll car, chosen from the address.
 - Add a faint scroll-driven car that drives along a curved road behind every page.
 - Start the car road under the header logo and tilt-zoom photos on mouse hover.

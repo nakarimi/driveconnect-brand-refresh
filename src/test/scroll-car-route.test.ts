@@ -39,8 +39,9 @@ describe("each page drives its own road shape", () => {
     expect(new Set(shapes).size).toBe(pages.length);
   });
 
-  it("keeps the homepage on the road it has always had", () => {
-    expect(routeShapeFor("/")).toBe("sweep");
+  it("keeps each page on the road it was given", () => {
+    expect(routeShapeFor("/")).toBe("loop");
+    expect(routeShapeFor("/instructors")).toBe("sweep");
     expect(routeShapeFor("/learners")).toBe("wave");
     expect(routeShapeFor("/safety")).toBe("hairpin");
   });

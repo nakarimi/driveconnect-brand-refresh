@@ -99,9 +99,9 @@ export const ROUTE_SHAPES: Record<string, Turn[]> = {
 };
 
 const PAGE_ROUTES: Record<string, string> = {
-  "/": "sweep",
+  "/": "loop",
   "/learners": "wave",
-  "/instructors": "loop",
+  "/instructors": "sweep",
   "/accompanying-drivers": "spiral",
   "/how-it-works": "zigzag",
   "/safety": "hairpin",
