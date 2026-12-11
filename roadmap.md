@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Highlight and gently magnify the three homepage slogan phrases in sequence on scroll, with a reduced-motion fallback.
 - Swap the scroll-car road shape between the homepage and the instructors page; page content unchanged.
 - Give each page its own road shape for the scroll car, chosen from the address.
 - Add a faint scroll-driven car that drives along a curved road behind every page.
