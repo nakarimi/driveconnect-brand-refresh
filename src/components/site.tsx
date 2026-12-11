@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import logoUrl from "@/assets/learner-car-logo.png";
+import { CountUpText } from "@/components/count-up";
 
 /*
  * Store links. The brief says not to invent App Store or Google Play URLs, so
@@ -247,7 +248,9 @@ export function Chip({ children, className = "" }: { children: ReactNode; classN
 export function Stat({ figure, children, source }: { figure: string; children: ReactNode; source: string }) {
   return (
     <div className="motion-reveal rounded-[20px] border bg-card p-7">
-      <p className="text-4xl font-extrabold tracking-tight text-primary">{figure}</p>
+      <p className="text-4xl font-extrabold tracking-tight text-primary tabular-nums">
+        <CountUpText value={figure} />
+      </p>
       <div className="mt-3 text-foreground">{children}</div>
       <p className="mt-3 text-xs">{source}</p>
     </div>
