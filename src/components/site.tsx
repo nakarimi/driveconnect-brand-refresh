@@ -131,7 +131,7 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="shrink-0 whitespace-nowrap text-foreground hover:text-primary"
+              className="nav-link shrink-0 whitespace-nowrap text-foreground hover:text-primary"
               activeProps={{ className: "text-primary" }}
             >
               {n.label}
@@ -169,7 +169,7 @@ export function Footer() {
         <ul className="grid grid-cols-2 gap-3 text-sm font-semibold sm:grid-cols-3">
           {links.map((l) => (
             <li key={l.to}>
-              <Link to={l.to} className="text-foreground hover:text-primary">{l.label}</Link>
+              <Link to={l.to} className="footer-link text-foreground hover:text-primary">{l.label}</Link>
             </li>
           ))}
         </ul>
@@ -208,7 +208,7 @@ export function PageHero({
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
       {image && (
-        <div className="overflow-hidden rounded-[28px] border bg-surface p-2 shadow-xl">
+        <div className="page-photo-motion overflow-hidden rounded-[28px] border bg-surface p-2 shadow-xl">
           <img
             src={image}
             alt={imageAlt}
@@ -233,7 +233,7 @@ export function Section({ children, warm, className = "" }: { children: ReactNod
 
 export function Card({ title, children, tint }: { title: string; children: ReactNode; tint?: boolean }) {
   return (
-    <div className={`rounded-[20px] border p-7 ${tint ? "bg-surface" : "bg-card"}`}>
+    <div className={`motion-reveal rounded-[20px] border p-7 ${tint ? "bg-surface" : "bg-card"}`}>
       <h3 className="text-lg">{title}</h3>
       <div className="mt-3 leading-relaxed">{children}</div>
     </div>
@@ -246,7 +246,7 @@ export function Chip({ children, className = "" }: { children: ReactNode; classN
 
 export function Stat({ figure, children, source }: { figure: string; children: ReactNode; source: string }) {
   return (
-    <div className="rounded-[20px] border bg-card p-7">
+    <div className="motion-reveal rounded-[20px] border bg-card p-7">
       <p className="text-4xl font-extrabold tracking-tight text-primary">{figure}</p>
       <div className="mt-3 text-foreground">{children}</div>
       <p className="mt-3 text-xs">{source}</p>
@@ -262,7 +262,7 @@ export function Steps({ items }: { items: { title: string; body: string }[] }) {
   return (
     <ol className="grid gap-5 md:grid-cols-4">
       {items.map((s, i) => (
-        <li key={s.title} className="rounded-[20px] border bg-card p-6">
+        <li key={s.title} className="motion-reveal rounded-[20px] border bg-card p-6">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-accent font-extrabold text-primary">{i + 1}</span>
           <h3 className="mt-4 text-base">{s.title}</h3>
           <p className="mt-2 text-sm leading-relaxed">{s.body}</p>
