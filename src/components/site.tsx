@@ -96,7 +96,7 @@ export function StoreBadges({ className = "", large = false, mobileStack = false
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 sm:gap-3" aria-label="DriverConnect home">
+    <Link to="/" className="logo-link flex items-center gap-2 sm:gap-3" aria-label="DriverConnect home">
       <span className="logo-orb grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full sm:h-11 sm:w-11">
         <img
           src={logoUrl}

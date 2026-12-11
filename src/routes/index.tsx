@@ -55,7 +55,7 @@ const roles = [
 function Index() {
   return (
     <>
-      <section className="hero-banner relative overflow-hidden">
+      <section className="hero-banner relative overflow-clip">
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-10 md:grid-cols-[1.02fr_0.98fr] md:py-16 lg:gap-16">
           <div className="hero-copy">
             <div className="mb-10">
