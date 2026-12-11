@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "../components/site";
 import { CookieConsent, CookieSettingsButton } from "../components/cookie-consent";
+import { ScrollCar } from "../components/scroll-car";
 import { consentDefaults } from "../lib/consent-defaults";
 
 function NotFoundComponent() {
@@ -128,6 +129,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ScrollCar />
       <Header />
       <main>
         <Outlet />

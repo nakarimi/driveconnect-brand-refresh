@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Add a faint scroll-driven car that drives along a curved road behind every page.
 - Add a decorative homepage hero banner, scroll-linked photo and component motion, and animated buttons and links with reduced-motion support.
 - Confirm contact form submissions are saved in Lovable Cloud, not emailed; VPS delivery remains unverified.
 - Add worldwide cookie consent, persistent privacy settings, and connect the existing free Lovable visit analytics.
