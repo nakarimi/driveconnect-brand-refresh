@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Give each page its own road shape for the scroll car, chosen from the address.
 - Add a faint scroll-driven car that drives along a curved road behind every page.
 - Start the car road under the header logo and tilt-zoom photos on mouse hover.
 - Add a decorative homepage hero banner, scroll-linked photo and component motion, and animated buttons and links with reduced-motion support.
