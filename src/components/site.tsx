@@ -148,7 +148,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/60 bg-background/55 shadow-[0_8px_30px_rgba(57,37,42,0.08)] backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6 md:gap-6">
+      <div data-header-bar className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6 md:gap-6">
         <Logo />
         {/*
          * Wide screens keep every item in the bar exactly as before. Below the
