@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import logoUrl from "@/assets/learner-car-logo.png";
 import { CountUpText } from "@/components/count-up";
 
@@ -123,11 +123,42 @@ const nav = [
 ] as const;
 
 export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const pathname = useLocation({ select: (location) => location.pathname });
+
+  /*
+   * The panel is a shortcut, not a destination: once the reader is somewhere
+   * else — tapped link, back button, anything — it folds away again.
+   */
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-white/60 bg-background/55 shadow-[0_8px_30px_rgba(57,37,42,0.08)] backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-6 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6 md:gap-6">
         <Logo />
-        <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold sm:flex-1 sm:flex-nowrap sm:gap-6">
+        {/*
+         * Wide screens keep every item in the bar exactly as before. Below the
+         * md line the five items would overflow the bar, so they move into the
+         * panel under the button.
+         */}
+        <nav
+          aria-label="Main"
+          className="ml-auto hidden items-center gap-6 text-sm font-semibold md:flex"
+        >
           {nav.map((n) => (
             <Link
               key={n.to}
@@ -139,7 +170,34 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="main-menu-panel"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="menu-toggle ml-auto inline-flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[5px] md:hidden"
+        >
+          <span className="menu-toggle-bar" />
+          <span className="menu-toggle-bar" />
+          <span className="menu-toggle-bar" />
+        </button>
       </div>
+      {menuOpen && (
+        <nav id="main-menu-panel" aria-label="Main" className="mobile-menu md:hidden">
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="mobile-menu-link"
+              activeProps={{ className: "is-active" }}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
