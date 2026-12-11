@@ -98,6 +98,15 @@
     filter: drop-shadow(0 4px 5px color-mix(in oklab, var(--primary) 18%, transparent));
   }
 
+  main img {
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), rotate 600ms cubic-bezier(0.22, 1, 0.36, 1), scale 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  main img:hover {
+    rotate: -2deg;
+    scale: 1.06;
+  }
+
   @supports (animation-timeline: view()) {
     .hero-photo-motion {
       animation: hero-photo-scroll linear both;

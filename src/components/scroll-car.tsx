@@ -1,7 +1,15 @@
 import { useEffect, useRef } from "react";
 
-// Route drawn in a 100 x 1000 box, stretched to the viewport.
-const ROUTE = "M 78 -30 C 98 120, 18 220, 24 380 S 92 600, 74 760 S 14 900, 30 1040";
+/** Road in screen pixels, starting just under the header logo. */
+function buildRoute(w: number, h: number) {
+  const logo = document.querySelector("header a img")?.getBoundingClientRect();
+  const header = document.querySelector("header")?.getBoundingClientRect();
+  const x0 = logo ? logo.left + logo.width / 2 : w * 0.08;
+  const y0 = (header?.bottom ?? 70) + 6;
+  const X = (f: number) => f * w;
+  const Y = (f: number) => y0 + f * (h + 40 - y0);
+  return `M ${x0} ${y0} C ${x0} ${Y(0.12)}, ${X(0.86)} ${Y(0.08)}, ${X(0.8)} ${Y(0.3)} S ${X(0.16)} ${Y(0.5)}, ${X(0.24)} ${Y(0.68)} S ${X(0.9)} ${Y(0.85)}, ${X(0.55)} ${Y(1)}`;
+}
 
 /** A faint car that drives along a curved road as the page scrolls. Decorative only. */
 export function ScrollCar() {
@@ -13,7 +21,16 @@ export function ScrollCar() {
     const car = carRef.current;
     if (!path || !car) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const total = path.getTotalLength();
+    const road = path.parentElement?.querySelectorAll("path") ?? [];
+    let total = 0;
+    const layout = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      path.ownerSVGElement?.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const d = buildRoute(w, h);
+      road.forEach((el) => el.setAttribute("d", d));
+      total = path.getTotalLength();
+    };
+    layout();
     let current = -1;
     let frame = 0;
 
@@ -23,9 +40,9 @@ export function ScrollCar() {
     };
 
     const place = (t: number) => {
-      const w = window.innerWidth / 100;
-      const h = window.innerHeight / 1000;
-      const len = 0.04 * total + t * 0.92 * total;
+      const w = 1;
+      const h = 1;
+      const len = t * total;
       const p = path.getPointAtLength(len);
       const q = path.getPointAtLength(Math.min(total, len + 1));
       const angle = (Math.atan2((q.y - p.y) * h, (q.x - p.x) * w) * 180) / Math.PI;
@@ -44,19 +61,20 @@ export function ScrollCar() {
 
     tick();
     window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
+    const onResize = () => { layout(); place(current); };
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", request);
-      window.removeEventListener("resize", request);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
   return (
     <div aria-hidden className="scroll-car pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none">
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 1000" preserveAspectRatio="none">
-        <path ref={pathRef} d={ROUTE} fill="none" stroke="var(--primary)" strokeWidth="26" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.05" />
-        <path d={ROUTE} fill="none" stroke="var(--primary)" strokeWidth="1.5" strokeDasharray="10 12" vectorEffect="non-scaling-stroke" opacity="0.14" />
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100">
+        <path ref={pathRef} d="" fill="none" stroke="var(--primary)" strokeWidth="22" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.05" />
+        <path d="" fill="none" stroke="var(--primary)" strokeWidth="1.5" strokeDasharray="10 12" vectorEffect="non-scaling-stroke" opacity="0.14" />
       </svg>
       <div ref={carRef} className="absolute left-0 top-0 opacity-[0.22] will-change-transform">
         <svg width="46" height="24" viewBox="0 0 46 24">
