@@ -166,16 +166,19 @@ export function ScrollCar() {
     if (!path || !car) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const road = path.parentElement?.querySelectorAll("path") ?? [];
+    const headerBar = document.querySelector("header [data-header-bar]");
     let total = 0;
 
     const layout = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const logo = document.querySelector("header a img")?.getBoundingClientRect();
-      const header = document.querySelector("header")?.getBoundingClientRect();
+      // The menu expands the header, but must not move the road's starting point.
+      // Measure the fixed logo circle rather than its animated car image.
+      const logo = headerBar?.querySelector(".logo-orb")?.getBoundingClientRect();
+      const bar = headerBar?.getBoundingClientRect();
       const origin = {
         x: logo ? logo.left + logo.width / 2 : w * 0.08,
-        y: (header?.bottom ?? 70) + 6,
+        y: (bar?.bottom ?? 70) + 6,
       };
       path.ownerSVGElement?.setAttribute("viewBox", `0 0 ${w} ${h}`);
       const d = buildRoute(shape, w, h, origin);
@@ -217,8 +220,11 @@ export function ScrollCar() {
       place(current);
     };
     window.addEventListener("resize", onResize);
+    const barObserver = new ResizeObserver(onResize);
+    if (headerBar) barObserver.observe(headerBar);
     return () => {
       cancelAnimationFrame(frame);
+      barObserver.disconnect();
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", onResize);
     };
