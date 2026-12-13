@@ -27,3 +27,4 @@
 - Replace the placeholder store links with the real App Store and Google Play URLs when Nasser sends them.
   Edit `APP_STORE_URL` and `GOOGLE_PLAY_URL` at the top of `src/components/site.tsx`.
   Until then both buttons scroll to the "Get the app" section at the bottom of the page.
+- Place learner signage correctly: driving school roof sign on top of the car for instructors; L plate on the top right corner of a front or rear window. Never on seats, doors, bumpers or bodywork.

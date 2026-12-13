@@ -15,7 +15,7 @@ function LearnersPage() {
         title="Learn. Practise. Drive with confidence."
         body="Find driving instructors and trusted accompanying drivers near you. Book lessons, arrange practice, and keep track of your progress — all in one place."
         image={learnerImage}
-        imageAlt="A confident learner driver behind the wheel of a red car"
+        imageAlt="A confident learner driver behind the wheel of a red car with an L plate"
       >
         <a href="#get-the-app" className="btn-primary">Create a learner account</a>
       </PageHero>
