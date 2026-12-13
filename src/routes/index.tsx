@@ -48,7 +48,7 @@ const roles = [
     action: "Support a learner",
     to: "/accompanying-drivers",
     image: accompanyingImage,
-    alt: "An accompanying driver supporting a learner in a red car with an L plate",
+    alt: "An accompanying driver supporting a learner in a white car with an L plate on the rear window",
   },
 ] as const;
 
@@ -85,9 +85,9 @@ function Index() {
               <div className="relative overflow-hidden rounded-[26px]">
                 <img
                   src={heroImage}
-                  alt="A learner driver and driving instructor together in a red car with an L plate on the rear window"
-                  width={1440}
-                  height={1120}
+                  alt="A driving instructor standing beside a white car with a driving school roof sign on the roof and an L plate on the bonnet"
+                  width={1536}
+                  height={1024}
                   fetchPriority="high"
                   className="h-[420px] w-full object-cover object-center md:h-[540px]"
                 />

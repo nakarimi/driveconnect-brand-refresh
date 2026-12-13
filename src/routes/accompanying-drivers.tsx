@@ -15,7 +15,7 @@ function AccompanyingDriversPage() {
         title="Make a difference from the passenger seat."
         body="If you are an eligible accompanying driver, you can connect with learners nearby, arrange supervised practice, and help someone build confidence behind the wheel."
         image={accompanyingImage}
-        imageAlt="An accompanying driver supporting a learner in a red car with an L plate"
+        imageAlt="An accompanying driver supporting a learner in a white car with an L plate on the rear window"
       />
       <Section warm>
         <h2 className="text-3xl">Supervised practice matters.</h2>
