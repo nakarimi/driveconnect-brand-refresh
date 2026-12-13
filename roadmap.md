@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Done
-- Banner photo shows the instructor car with its roof sign on top and an L plate on the bonnet; the accompanying-driver car is now white, so white and red cars both appear.
+- Banner shows two people seated in a white car; the three journey cards show a red learner car, the white instructor car with its roof sign, and a red accompanying-driver car.
 - Fold the top bar menu into a hamburger button on phones and small tablets; wide screens keep every item in the bar.
 - Restore the non-sticky, scroll-only slogan highlight.
 - Enlarge only the car logo on hover, keeping its circle and wordmark still; update the strapline to Better connections, better driving.
@@ -28,4 +28,3 @@
 - Replace the placeholder store links with the real App Store and Google Play URLs when Nasser sends them.
   Edit `APP_STORE_URL` and `GOOGLE_PLAY_URL` at the top of `src/components/site.tsx`.
   Until then both buttons scroll to the "Get the app" section at the bottom of the page.
-- Place learner signage correctly: driving school roof sign on top of the car for instructors; L plate on the top right corner of a front or rear window. Never on seats, doors, bumpers or bodywork.

@@ -37,7 +37,7 @@ const roles = [
     action: "Grow your business",
     to: "/instructors",
     image: instructorImage,
-    alt: "A driving instructor standing beside a red car with a driving school roof sign and an L plate",
+    alt: "A driving instructor standing beside a white car with a driving school roof sign and an L plate on the bonnet",
   },
   {
     number: "03",
@@ -48,7 +48,7 @@ const roles = [
     action: "Support a learner",
     to: "/accompanying-drivers",
     image: accompanyingImage,
-    alt: "An accompanying driver supporting a learner in a white car with an L plate on the rear window",
+    alt: "An accompanying driver supporting a learner in a red car with an L plate on the rear window",
   },
 ] as const;
 
@@ -85,9 +85,9 @@ function Index() {
               <div className="relative overflow-hidden rounded-[26px]">
                 <img
                   src={heroImage}
-                  alt="A driving instructor standing beside a white car with a driving school roof sign on the roof and an L plate on the bonnet"
-                  width={1536}
-                  height={1024}
+                  alt="A learner behind the wheel and an accompanying driver in the passenger seat of a white car with an L plate on the windscreen"
+                  width={1448}
+                  height={1086}
                   fetchPriority="high"
                   className="h-[420px] w-full object-cover object-center md:h-[540px]"
                 />
@@ -131,8 +131,8 @@ function Index() {
                   <img
                     src={role.image}
                     alt={role.alt}
-                    width={912}
-                    height={1056}
+                    width={role.to === "/instructors" ? 1536 : 912}
+                    height={role.to === "/instructors" ? 1024 : 1056}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
