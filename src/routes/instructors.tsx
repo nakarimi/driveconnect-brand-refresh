@@ -15,7 +15,7 @@ function InstructorsPage() {
         title="Get found by learners near you."
         body="Create your professional profile, show your availability, receive learner enquiries, and manage bookings in one place."
         image={instructorImage}
-        imageAlt="A professional driving instructor beside a white car with a driving school roof sign and an L plate on the bonnet"
+        imageAlt="A professional driving instructor beside a red car"
       />
       <Section warm>
         <h2 className="text-3xl">Turn empty hours into bookings.</h2>

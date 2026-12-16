@@ -1,7 +1,6 @@
 # Roadmap
 
 ## Done
-- Banner shows two people seated in a white car; the three journey cards show a red learner car, the white instructor car with its roof sign, and a red accompanying-driver car.
 - Fold the top bar menu into a hamburger button on phones and small tablets; wide screens keep every item in the bar.
 - Restore the non-sticky, scroll-only slogan highlight.
 - Enlarge only the car logo on hover, keeping its circle and wordmark still; update the strapline to Better connections, better driving.
