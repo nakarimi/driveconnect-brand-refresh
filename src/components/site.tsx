@@ -306,7 +306,7 @@ export function Chip({ children, className = "" }: { children: ReactNode; classN
 export function Stat({ figure, children, source }: { figure: string; children: ReactNode; source: string }) {
   return (
     <div className="motion-reveal rounded-[20px] border bg-card p-7">
-      <p className="text-4xl font-extrabold tracking-tight text-primary tabular-nums">
+      <p className="font-display text-4xl font-bold tracking-tight text-primary tabular-nums">
         <CountUpText value={figure} />
       </p>
       <div className="mt-3 text-foreground">{children}</div>
@@ -324,7 +324,7 @@ export function Steps({ items }: { items: { title: string; body: string }[] }) {
     <ol className="grid gap-5 md:grid-cols-4">
       {items.map((s, i) => (
         <li key={s.title} className="motion-reveal rounded-[20px] border bg-card p-6">
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-accent font-extrabold text-primary">{i + 1}</span>
+          <span className="font-display grid h-10 w-10 place-items-center rounded-full bg-accent font-bold text-primary">{i + 1}</span>
           <h3 className="mt-4 text-base">{s.title}</h3>
           <p className="mt-2 text-sm leading-relaxed">{s.body}</p>
         </li>
