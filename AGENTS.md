@@ -14,3 +14,4 @@
 - Keep slogan state isolated and derive its active phrase directly from scroll position, completing before the header; avoid timers and pinning so the sequence stays aligned with natural page movement.
 - The top bar shows the full menu at 768px and above and folds it into a button below that, because the items overflow the bar underneath it; the panel closes itself on navigation and Escape.
 - Anchor the decorative road to the logo circle and marked header bar, not the whole header or animated image, so an expanded mobile menu and logo hover cannot shift its origin.
+- The contact page has no form: it shows support@driverconnectapp.com as a large bold mailto link, so no submission endpoint or EmailJS key is needed.
