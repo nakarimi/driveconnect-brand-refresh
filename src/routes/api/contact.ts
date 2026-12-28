@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { contactSchema } from "@/lib/contact-validation";
+import { sendContactEmail } from "@/lib/contact-email.server";
 
 export const Route = createFileRoute("/api/contact")({
   server: {
@@ -38,6 +39,15 @@ export const Route = createFileRoute("/api/contact")({
             },
             { status: 500 },
           );
+        }
+
+        /*
+         * The message is already saved, so a failed send must not lose it: log
+         * the reason and still tell the visitor their message got through.
+         */
+        const sent = await sendContactEmail({ name, email, role, message });
+        if (!sent.ok) {
+          console.error("contact message saved but not emailed:", sent.error);
         }
 
         return Response.json({ ok: true });

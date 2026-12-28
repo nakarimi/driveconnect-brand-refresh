@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Done
+- Email each saved contact message through EmailJS (service service_5mx8rc8, template template_wjk5waq) to nak.73406@gmail.com.
 - Fold the top bar menu into a hamburger button on phones and small tablets; wide screens keep every item in the bar.
 - Restore the non-sticky, scroll-only slogan highlight.
 - Enlarge only the car logo on hover, keeping its circle and wordmark still; update the strapline to Better connections, better driving.
